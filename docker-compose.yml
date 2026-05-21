@@ -1,0 +1,45 @@
+services:
+
+  backend:
+    build:
+      context: ./blog-api-backend
+
+    container_name: blog-backend
+
+    ports:
+      - "5000:5000"
+
+    env_file:
+      - ./blog-api-backend/.env
+
+    depends_on:
+      - mongo
+
+  frontend:
+    build:
+      context: ./blog-frontend
+
+    container_name: blog-frontend
+
+    ports:
+      - "3000:3000"
+
+    stdin_open: true
+    tty: true
+
+    depends_on:
+      - backend
+
+  mongo:
+    image: mongo:7
+
+    container_name: blog-mongo
+
+    ports:
+      - "27017:27017"
+
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
