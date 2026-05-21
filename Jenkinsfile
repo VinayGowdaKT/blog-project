@@ -4,12 +4,6 @@ pipeline {
 
     stages {
 
-        stage('Clone Repository') {
-            steps {
-                git 'git@github.com:VinayGowdaKT/blog-project.git'
-            }
-        }
-
         stage('Build Containers') {
             steps {
                 sh 'docker compose build'
