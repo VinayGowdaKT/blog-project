@@ -17,13 +17,15 @@ function Home() {
     }, []);
 
     const fetchPosts = async () => {
-        try {
-            const res = await API.get("/posts");
-            setPosts(res.data.posts);
-        } catch (err) {
-            console.log(err);
-        }
-    };
+    try {
+        const res = await API.get("/posts");
+        setPosts(res.data.posts);
+        // Automatically hide the form layout once data refreshes successfully
+        setShowForm(false); 
+    } catch (err) {
+        console.log("Error fetching feed data:", err);
+    }
+};
 
     const toggleComments = (postId) => {
         setOpenComments({
